@@ -1,9 +1,10 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from "@supabase/supabase-js";
 
-export const supabase = createClient(
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-"process.env.https://sqmtrlwdxrnbuayeriwh.supabase.co",
+if (!supabaseUrl || !supabaseAnonKey) {
+  throw new Error('Missing Supabase environment variables');
+}
 
-"process.env.sb_publishable_st2qjQjMEKvaXjRmmKwH3g_g-vPPXyb",
-
-);
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
